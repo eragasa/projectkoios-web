@@ -4,10 +4,10 @@
 
 The CONTROL-only course reference workspace consumes the reviewed control OpenAPI
 artifact from `projectkoios-api` commit
-`3b50d28d857918ec41b15551ec2d29a3f94f2724`.
+`d3c1b0c4e139eada0624d23c2c5d37d308c5301b`.
 
 - Schema: `openapi/control.openapi.json`
-- SHA-256: `95612c05bac94d1bcaa39d4b0f49625a4f53686903efae8c72785710e99ca4b9`
+- SHA-256: `f80155cf56c1f9650f2becd9b15e8c36b60c17ce3c3e4aaa0c65f53c7df35f4f`
 - Generated browser types: `src/api/schema.generated.ts`
 - Initial course: `dlsu.phy627m.gs1`
 - Initial bounded scope: exactly 14 owner-ordered selections

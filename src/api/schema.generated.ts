@@ -3147,10 +3147,10 @@ export interface components {
         };
         /**
          * ReferenceReviewStatus
-         * @description Report only review evidence supported by this catalog projection.
+         * @description Report current technical or human review evidence, not approval.
          * @enum {string}
          */
-        ReferenceReviewStatus: "not-established";
+        ReferenceReviewStatus: "not-established" | "recorded";
         /**
          * ReferenceSearchResponse
          * @description Represent a bounded, globally ranked page-search window.

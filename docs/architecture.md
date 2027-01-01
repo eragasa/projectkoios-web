@@ -163,9 +163,11 @@ remains authoritative; browser types are projections. A small refinement is
 used for `/health` because the current backend schema exposes a generic string
 mapping rather than a named health model.
 
-The library consumes the API schema at `3b50d28d857918ec41b15551ec2d29a3f94f2724`.
-`src/api/referenceLibrary.ts` checks response identity, counts, status and audience
-before caching. PUBLIC requires eligible records, suppressed coverage, the public
+The library consumes the generated API types. `src/api/referenceLibrary.ts` checks
+response identity, counts, status and audience before caching. Both catalog and detail
+accept only `not-established` or `recorded` for review evidence. Only CONTROL displays
+that field. It cannot distinguish a technical record from a human decision and does
+not grant access. PUBLIC requires eligible records, suppressed coverage, the public
 search notice and absent private links. Invalid catalog members reject the entire
 response. Refresh errors replace stale data; document metadata uses a fixed title.
 CONTROL alone submits `GET /reference-search` and checks the exact query, ranks and

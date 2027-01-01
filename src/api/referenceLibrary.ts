@@ -208,7 +208,7 @@ export class ReferenceLibraryResponses {
       !this.integer(item.source_asset_count, 1, 10_000) ||
       (item.source_status !== "observed-source-copy" &&
         item.source_status !== "managed-private-integrity-validated-source") ||
-      item.review_status !== "not-established" ||
+      (item.review_status !== "not-established" && item.review_status !== "recorded") ||
       item.catalog_status !== "cataloged" ||
       item.identity_status !== "unaccepted-candidate" ||
       item.citekey_status !== "proposed-noncanonical" ||
