@@ -43,8 +43,14 @@
   outline: 3px solid var(--green-bright);
   outline-offset: 4px;
 }
-.library :is(a, input, button) {
+.library :is(a, input, button, .library-results-heading) {
   scroll-margin-block: 10rem;
+}
+@media (max-height: 600px) and (max-width: 1030px) {
+  /* The top bar is not sticky in short viewports. */
+  .library .library-results-heading {
+    scroll-margin-block-start: 1rem;
+  }
 }
 .library header,
 .library-back {
