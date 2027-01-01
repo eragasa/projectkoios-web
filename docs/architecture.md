@@ -148,6 +148,8 @@ GET /health
 GET /api/courses
 GET /api/projects
 GET /api/publications
+GET /api/references
+GET /api/references/{document_id}
 GET /openapi.json
 ```
 
@@ -160,6 +162,16 @@ support the superset while profile routing prevents public UI access. The API sc
 remains authoritative; browser types are projections. A small refinement is
 used for `/health` because the current backend schema exposes a generic string
 mapping rather than a named health model.
+
+The library consumes the API schema at `3b50d28d857918ec41b15551ec2d29a3f94f2724`.
+`src/api/referenceLibrary.ts` checks response identity, counts, status and audience
+before caching. PUBLIC requires eligible records, suppressed coverage, the public
+search notice and absent private links. Invalid catalog members reject the entire
+response. Refresh errors replace stale data; document metadata uses a fixed title.
+CONTROL alone submits `GET /reference-search` and checks the exact query, ranks and
+bounded continuation before displaying plain-text page matches. Only internal library
+links are rendered. Processing resources and the existing `POST /search` workspace
+are separate contracts. API composition remains responsible for authorization.
 
 The parsed-transcript display consumes the control-only `GET /transcripts` catalog and
 `GET /transcripts/{document_id}` detail projection. It preserves the owner's complete,
@@ -234,6 +246,8 @@ production fixture or filesystem fallback supplies corpus data.
 /courses                     public-safe course inventory
 /projects                    public project catalog
 /publications                public publication catalog
+/library                     audience-specific references and CONTROL page search
+/library/:documentId         bibliographic record for the active audience
 /control                     private single-operator dashboard
 /control/github              live read-only GitHubTask projection
 /control/search              private retrieval UI

@@ -17,6 +17,7 @@ import { PublicHomePage } from "../features/publishing/PublicHomePage";
 import { CoursesPage } from "../features/publishing/CoursesPage";
 import { ProjectsPage } from "../features/publishing/ProjectsPage";
 import { PublicationsPage } from "../features/publishing/PublicationsPage";
+import { ReferenceLibraryPage } from "../features/reference-library/ReferenceLibraryPage.js";
 import { SearchPage } from "../features/search/SearchPage";
 import { ReferenceAuthorityPage } from "../features/courses/ReferenceAuthorityPage";
 import {
@@ -39,6 +40,10 @@ export function App({ profile = deploymentProfile }: { profile?: DeploymentProfi
         />
         <Route path="projects" element={<ProjectsPage />} />
         <Route path="publications" element={<PublicationsPage />} />
+        <Route
+          path="library/:documentId?"
+          element={<ReferenceLibraryPage key={profile} profile={profile} />}
+        />
         {isControl ? (
           <>
             <Route path="control" element={<DashboardPage />} />

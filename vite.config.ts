@@ -16,6 +16,8 @@ export default defineConfig({
       "/api/courses": apiTarget,
       "/api/projects": apiTarget,
       "/api/publications": apiTarget,
+      "/api/references": apiTarget,
+      "/reference-search": apiTarget,
       "/citation-documents": apiTarget,
       "/citation-reviews": apiTarget,
       "/equation-reviews": apiTarget,

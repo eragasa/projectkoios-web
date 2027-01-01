@@ -28,6 +28,7 @@ export function AppShell({ profile }: { profile: DeploymentProfile }) {
           <NavLink to="/projects">Projects</NavLink>
           <NavLink to="/courses">Courses</NavLink>
           <NavLink to="/publications">Publications</NavLink>
+          <NavLink to="/library">Library</NavLink>
           {isControl ? <NavLink to="/control">Control center</NavLink> : null}
         </nav>
 

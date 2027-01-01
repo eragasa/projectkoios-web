@@ -4,9 +4,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const apiRevision = "a4c73e23aa291be89b86254ac173fbb8f3a06f89";
+const apiRevision = "3b50d28d857918ec41b15551ec2d29a3f94f2724";
 const apiSchemaSha256 =
-  "a8128d46b62651aec77510a66309022b842668b6c5c76c0bc874db474a06eb09";
+  "95612c05bac94d1bcaa39d4b0f49625a4f53686903efae8c72785710e99ca4b9";
 const defaultSchemaUrl =
   `https://raw.githubusercontent.com/eragasa/projectkoios-api/${apiRevision}/` +
   "openapi/control.openapi.json";
