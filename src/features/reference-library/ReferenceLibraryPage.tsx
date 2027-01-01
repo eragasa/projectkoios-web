@@ -181,8 +181,12 @@ function ReferenceRecord({ profile, id }: Audience & { readonly id: string }) {
               <dd>Proposed, not canonical</dd>
             </div>
             <div>
-              <dt>Human review</dt>
-              <dd>Not established</dd>
+              <dt>Review evidence</dt>
+              <dd>
+                {item.review_status === "recorded"
+                  ? "Recorded (technical or human)"
+                  : "Not established"}
+              </dd>
             </div>
             <div>
               <dt>Publication eligibility</dt>

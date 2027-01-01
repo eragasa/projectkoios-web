@@ -158,6 +158,12 @@ transcript. **Back to matches** returns to that search; **Show catalog** clears 
 Search terms go to the API in a GET request, not in the browser route. They may appear
 in server logs. This search is separate from **Search the workspace**.
 
+In CONTROL, **Review evidence** shows **Recorded (technical or human)** when
+References has a current technical observation or human decision for the candidate.
+It does not say who reviewed the record or whether they approved it. **Not
+established** means no such evidence is reported. Neither status grants access or
+changes identity, citation acceptance or publication eligibility.
+
 Indexing does not establish identity, citation acceptance, human review or publication
 eligibility. The API must supply the catalog and index; starting Web does not select
 or process a corpus.
@@ -428,7 +434,7 @@ expected digest:
 
 ```bash
 KOIOS_OPENAPI_URL=/path/to/projectkoios-api/openapi/control.openapi.json \
-KOIOS_OPENAPI_SHA256=95612c05bac94d1bcaa39d4b0f49625a4f53686903efae8c72785710e99ca4b9 \
+KOIOS_OPENAPI_SHA256=f80155cf56c1f9650f2becd9b15e8c36b60c17ce3c3e4aaa0c65f53c7df35f4f \
   npm run generate:api
 ```
 

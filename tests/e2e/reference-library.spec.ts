@@ -9,7 +9,7 @@ const reference = {
   source_asset_count: 1,
   source_status: "observed-source-copy",
   catalog_status: "cataloged",
-  review_status: "not-established",
+  review_status: "recorded",
   identity_status: "unaccepted-candidate",
   citekey_status: "proposed-noncanonical",
   publication_eligibility: "not-established",
@@ -89,6 +89,12 @@ for (const size of [
     await expect(page).toHaveURL(/\/library\/doc-12$/);
     await expect(page.getByText("Quinn, A.")).toBeVisible();
     await expect(page.getByText("Proposed, not canonical")).toBeVisible();
+    await expect(page.getByText("Recorded (technical or human)")).toBeVisible();
+    await expect(page.getByText("Unaccepted candidate")).toBeVisible();
+    await expect(page.getByText("Not established", { exact: true })).toBeVisible();
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(size.width);
     await expect(page.locator('main a[href*="transcript-processing"]')).toHaveCount(0);
     await page.getByRole("link", { name: /Back to matches/ }).click();
     await expect(query).toHaveValue("air & ice");

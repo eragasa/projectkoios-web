@@ -134,7 +134,74 @@ test("public detail preserves author order and removes revoked metadata on refre
   ]);
 });
 
+test("CONTROL shows recorded evidence without claiming approval or granting access", async () => {
+  const reviewed = { ...candidate, review_status: "recorded" };
+  const { user, requests } = library("control", [
+    Response.json({ total_documents: 1, documents: [reviewed] }),
+    Response.json({ ...reviewed, ...bibliography }),
+    Response.json({ ...candidate, ...bibliography }),
+  ]);
+  await user.click(await screen.findByRole("link", { name: candidate.title }));
+  expect(await screen.findByText("Recorded (technical or human)")).toBeVisible();
+  expect(screen.getByText("Review evidence")).toBeVisible();
+  expect(screen.getByText("Unaccepted candidate")).toBeVisible();
+  expect(screen.getByText("Proposed, not canonical")).toBeVisible();
+  expect(
+    screen.getByText("Publication eligibility").nextElementSibling,
+  ).toHaveTextContent("Not established");
+  expect(screen.getByRole("article").querySelector("a")).toBeNull();
+  expect(document.body).not.toHaveTextContent(/human review|approved/i);
+  await user.click(screen.getByRole("button", { name: "Refresh record" }));
+  expect(
+    (await screen.findByText("Review evidence")).nextElementSibling,
+  ).toHaveTextContent("Not established");
+  expect(screen.queryByText(/Recorded/)).not.toBeInTheDocument();
+  expect(requests).toEqual([
+    "/api/references",
+    "/api/references/doc-07",
+    "/api/references/doc-07",
+  ]);
+});
+
+test("PUBLIC accepts independently eligible metadata without displaying private review facts", async () => {
+  const reviewed = { ...published, review_status: "recorded" };
+  const { user } = library("public", [
+    Response.json({ total_documents: 1, documents: [reviewed] }),
+    Response.json({ ...reviewed, ...bibliography }),
+  ]);
+  await user.click(await screen.findByRole("link", { name: published.title }));
+  expect(await screen.findByText("Ali, N. · Chen, P.")).toBeVisible();
+  expect(screen.getByRole("article")).not.toHaveTextContent(
+    /review|recorded|approved/i,
+  );
+  expect(screen.queryByRole("searchbox")).not.toBeInTheDocument();
+});
+
 test.each([
+  { reason: "approval claim", status: "approved" },
+  { reason: "case variant", status: "Recorded" },
+  { reason: "missing status", status: undefined },
+  { reason: "boolean", status: true },
+])("CONTROL rejects a review $reason on refresh", async ({ status }) => {
+  const { user } = library(
+    "control",
+    [
+      Response.json({ ...candidate, ...bibliography }),
+      Response.json({ ...candidate, ...bibliography, review_status: status }),
+    ],
+    "/library/doc-07",
+  );
+  await user.click(await screen.findByRole("button", { name: "Refresh record" }));
+  expect(await screen.findByRole("alert")).toHaveTextContent("inconsistent");
+  expect(document.body).not.toHaveTextContent(/atlas|Ali, N.|approved|clouds.pdf/);
+});
+
+test.each([
+  {
+    reason: "recorded review without eligibility",
+    fields: { review_status: "recorded", publication_eligibility: "not-established" },
+  },
+  { reason: "unsupported review", fields: { review_status: "accepted" } },
   {
     reason: "ineligible record",
     fields: { publication_eligibility: "not-established" },
