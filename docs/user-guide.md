@@ -87,7 +87,8 @@ npm run dev:control
 ```
 
 Open <http://127.0.0.1:5173>. Vite proxies `/health`, `/api/courses`,
-`/api/projects`, `/api/publications`, `/github/tasks`, `/search`, `/citation-documents`,
+`/api/projects`, `/api/publications`, `/api/references`, `/reference-search`,
+`/github/tasks`, `/search`, `/citation-documents`,
 `/citation-reviews`, `/courses/{course_id}/references`, `/equation-reviews`, `/organizer`, `/transcripts`, `/transcript-reviews`,
 `/literature-review`, `/docs`,
 and `/openapi.json` to the local API, avoiding a
@@ -143,6 +144,23 @@ is distinct from an empty one. Empty publication results direct visitors to proj
 evidence and the course inventory rather than ending the public journey. Public pages
 also provide route-specific titles and descriptions plus shared source, architecture,
 and license links.
+
+## Reference library
+
+Open **Library** (`/library`) and select a title to see its authors, year, entry type and
+filename. The public library shows only explicitly eligible records. An empty catalog
+means there are no visible records; an unavailable service is a separate error.
+
+In CONTROL, **Search indexed pages** matches all terms on a single physical page.
+Enter up to 16 terms (256 characters total). **Next matches** and **Previous matches**
+follow the available windows. A result links to the catalog record, not a PDF or
+transcript. **Back to matches** returns to that search; **Show catalog** clears it.
+Search terms go to the API in a GET request, not in the browser route. They may appear
+in server logs. This search is separate from **Search the workspace**.
+
+Indexing does not establish identity, citation acceptance, human review or publication
+eligibility. The API must supply the catalog and index; starting Web does not select
+or process a corpus.
 
 ## Control center
 
@@ -410,7 +428,7 @@ expected digest:
 
 ```bash
 KOIOS_OPENAPI_URL=/path/to/projectkoios-api/openapi/control.openapi.json \
-KOIOS_OPENAPI_SHA256=bcff0368f68d03b005149b4ccb061ca470289488ff74c9af53962af5b1cbff2f \
+KOIOS_OPENAPI_SHA256=95612c05bac94d1bcaa39d4b0f49625a4f53686903efae8c72785710e99ca4b9 \
   npm run generate:api
 ```
 

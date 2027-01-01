@@ -1,3 +1,12 @@
+import type { DeploymentProfile } from "../app/deploymentProfile.js";
+import {
+  ReferenceLibraryResponses,
+  referenceId,
+  type PageMatches,
+  type PageSearch,
+  type ReferenceDetail,
+  type ReferenceSummary,
+} from "./referenceLibrary.js";
 import type { components, paths } from "./schema.generated";
 
 type GeneratedHealthResponse =
@@ -155,6 +164,61 @@ export class ProjectKoiosApiClient {
 
   async health(signal?: AbortSignal): Promise<HealthResponse> {
     return this.request<HealthResponse>("/health", { signal });
+  }
+
+  private readonly library = new ReferenceLibraryResponses();
+
+  async referenceCatalog(
+    profile: DeploymentProfile,
+    signal: AbortSignal,
+  ): Promise<readonly ReferenceSummary[]> {
+    const value = await this.libraryRead("/api/references", signal);
+    return this.library.catalog(value, profile);
+  }
+
+  async referenceDetail(
+    profile: DeploymentProfile,
+    documentId: string,
+    signal: AbortSignal,
+  ): Promise<ReferenceDetail> {
+    if (!referenceId.test(documentId)) throw new ApiError(404, "Unknown reference");
+    const value = await this.libraryRead(`/api/references/${documentId}`, signal);
+    return this.library.detail(value, profile, documentId);
+  }
+
+  async referenceSearch(
+    request: PageSearch,
+    signal: AbortSignal,
+  ): Promise<PageMatches> {
+    const { query, limit, offset } = request;
+    if (
+      !query.trim() ||
+      Array.from(query).length > 256 ||
+      query.trim().split(/\s+/u).length > 16 ||
+      !Number.isInteger(limit) ||
+      limit < 1 ||
+      limit > 50 ||
+      !Number.isInteger(offset) ||
+      offset < 0 ||
+      offset > 1_000
+    ) {
+      throw new ApiError(422, "Invalid reference search");
+    }
+    const params = new URLSearchParams({
+      query,
+      limit: String(limit),
+      offset: String(offset),
+    });
+    const value = await this.libraryRead(`/reference-search?${params}`, signal);
+    return this.library.matches(value, request);
+  }
+
+  private async libraryRead(path: string, signal: AbortSignal): Promise<unknown> {
+    return this.request<unknown>(path, {
+      signal,
+      cache: "no-store",
+      redirect: "error",
+    });
   }
 
   async courses(signal?: AbortSignal): Promise<PublicCourseCatalog> {

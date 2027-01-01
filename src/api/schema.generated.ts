@@ -21,6 +21,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/control/reference-resolutions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resolve Reference
+         * @description Resolve one DOI or text query for an opaque consumer context. The response is provider observation only: it grants no identity acceptance, content transfer, or consumer-domain authority. The References owner may durably replay the exact snapshot under the scoped idempotency key. The successful body is the exact canonical snapshot serialized by that owner.
+         */
+        post: operations["resolve_reference_api_control_reference_resolutions_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/courses": {
         parameters: {
             query?: never;
@@ -64,6 +84,61 @@ export interface paths {
         };
         /** List Publications */
         get: operations["list_publications_api_publications_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/references": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Documents
+         * @description List only the documents visible to the deployment audience.
+         *
+         *     Returns
+         *     -------
+         *     ReferenceLibraryResponse
+         *         Ordered records admitted for the selected audience.
+         */
+        get: operations["documents_api_references_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/references/{document_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Document
+         * @description Read one visible record using its catalog identity.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *
+         *     Returns
+         *     -------
+         *     ReferenceLibraryDocumentDetailResponse
+         *         Matching bibliographic detail with the same audience limits.
+         */
+        get: operations["document_api_references__document_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -507,6 +582,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/reference-search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search
+         * @description Search admitted pages with bounded pagination in CONTROL.
+         *
+         *     Parameters
+         *     ----------
+         *     query
+         *         Bounded query supplied by the caller.
+         *     limit
+         *         Maximum number of matching records to return.
+         *     offset
+         *         Number of matching records to skip.
+         *
+         *     Returns
+         *     -------
+         *     ReferenceSearchResponse
+         *         Owner-ranked results with a bounded continuation offset.
+         */
+        get: operations["search_reference_search_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/search": {
         parameters: {
             query?: never;
@@ -518,6 +627,231 @@ export interface paths {
         put?: never;
         /** Search */
         post: operations["search_search_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/pages/{physical_page}/evidence": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Page Evidence
+         * @description Read evidence for one queued deficient page.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *     physical_page
+         *         One-based page number independent of printed labels.
+         *
+         *     Returns
+         *     -------
+         *     TranscriptProcessingPageEvidenceResponse
+         *         Native text and any verified resolved text.
+         */
+        get: operations["page_evidence_transcript_processing_documents__document_id__pages__physical_page__evidence_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/source": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Source
+         * @description Stream the selected PDF inline without revealing the local path.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *
+         *     Returns
+         *     -------
+         *     FileResponse
+         *         Inline PDF response with sniffing disabled.
+         */
+        get: operations["source_transcript_processing_documents__document_id__source_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/transcript": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transcript
+         * @description Filter and paginate a completed transcript in physical page order.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *     offset
+         *         Number of matching records to skip.
+         *     limit
+         *         Maximum number of matching records to return.
+         *     query
+         *         Optional case-insensitive substring applied before paging.
+         *     chosen_source
+         *         Optional source label limiting the transcript window.
+         *
+         *     Returns
+         *     -------
+         *     TranscriptProcessingTranscriptResponse
+         *         Window of matching pages and counts before pagination.
+         */
+        get: operations["transcript_transcript_processing_documents__document_id__transcript_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/transcript/pages/{physical_page}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Transcript Page
+         * @description Read one completed transcript page and its enrichment state.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *     physical_page
+         *         One-based page number independent of printed labels.
+         *
+         *     Returns
+         *     -------
+         *     TranscriptProcessingTranscriptPageResponse
+         *         Ordered text and page-local enrichment information.
+         */
+        get: operations["transcript_page_transcript_processing_documents__document_id__transcript_pages__physical_page__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/transcript/pages/{physical_page}/equations/{equation_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Equation Image
+         * @description Serve the selected primary equation image on this page.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *     physical_page
+         *         One-based page number independent of printed labels.
+         *     equation_id
+         *         Equation identifier on the requested page.
+         *
+         *     Returns
+         *     -------
+         *     Response
+         *         Inline image for the selected equation.
+         */
+        get: operations["equation_image_transcript_processing_documents__document_id__transcript_pages__physical_page__equations__equation_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/documents/{document_id}/transcript/pages/{physical_page}/figures/{figure_id}/image": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Figure Image
+         * @description Serve the selected figure proposal on this page.
+         *
+         *     Parameters
+         *     ----------
+         *     document_id
+         *         Short document identity in the selected owner scope.
+         *     physical_page
+         *         One-based page number independent of printed labels.
+         *     figure_id
+         *         Figure identifier on the requested page.
+         *
+         *     Returns
+         *     -------
+         *     Response
+         *         Inline image for the selected figure.
+         */
+        get: operations["figure_image_transcript_processing_documents__document_id__transcript_pages__physical_page__figures__figure_id__image_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/transcript-processing/runs/active": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Active Run
+         * @description Read the active page-resolution queue without starting a worker.
+         *
+         *     Returns
+         *     -------
+         *     TranscriptProcessingRunResponse
+         *         Current document queue and bounded failure summary.
+         */
+        get: operations["active_run_transcript_processing_runs_active_get"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -761,6 +1095,18 @@ export interface components {
             note: string;
             /** Reference Pdf */
             reference_pdf: string;
+        };
+        /**
+         * ChosenSourceCounts
+         * @description Count completed deficient pages by their selected text source.
+         */
+        ChosenSourceCounts: {
+            /** Native */
+            native: number;
+            /** Ocr */
+            ocr: number;
+            /** Ollama */
+            ollama: number;
         };
         /**
          * CitationBibliographyMembershipStatus
@@ -1192,6 +1538,95 @@ export interface components {
             source_path: string;
         };
         /**
+         * ConsumerReferenceResolutionRequestModel
+         * @description Bounded HTTP transfer request for one owner resolution action.
+         */
+        ConsumerReferenceResolutionRequestModel: {
+            /** Consumer Alias */
+            consumer_alias?: string | null;
+            /** Consumer Context Id */
+            consumer_context_id: string;
+            /** Consumer Context Revision */
+            consumer_context_revision?: string | null;
+            /** Consumer Relation Kind */
+            consumer_relation_kind?: string | null;
+            /** Consumer Scope Id */
+            consumer_scope_id: string;
+            /** Idempotency Key */
+            idempotency_key: string;
+            /**
+             * Lookup Kind
+             * @enum {string}
+             */
+            lookup_kind: "doi" | "query";
+            /** Lookup Value */
+            lookup_value: string;
+        };
+        /**
+         * ConsumerReferenceResolutionRequestProjection
+         * @description The normalized request material embedded in an owner snapshot.
+         */
+        ConsumerReferenceResolutionRequestProjection: {
+            /** Consumer Alias */
+            consumer_alias: string | null;
+            /** Consumer Context Id */
+            consumer_context_id: string;
+            /** Consumer Context Revision */
+            consumer_context_revision: string | null;
+            /** Consumer Relation Kind */
+            consumer_relation_kind: string | null;
+            /** Consumer Scope Id */
+            consumer_scope_id: string;
+            /** Idempotency Key */
+            idempotency_key: string;
+            /**
+             * Lookup Kind
+             * @enum {string}
+             */
+            lookup_kind: "doi" | "query";
+            /** Lookup Value */
+            lookup_value: string;
+            /** Request Id */
+            request_id: string;
+        };
+        /**
+         * ConsumerReferenceResolutionResponse
+         * @description Strict API schema for the exact References-owned snapshot mapping.
+         */
+        ConsumerReferenceResolutionResponse: {
+            /**
+             * Authority Status
+             * @constant
+             */
+            authority_status: "not-reviewed";
+            candidates: components["schemas"]["ReferenceResolutionCandidatesTuple"];
+            /**
+             * Contract Id
+             * @constant
+             */
+            contract_id: "projectkoios.references.consumer-reference-resolution";
+            /**
+             * Contract Version
+             * @constant
+             */
+            contract_version: "0.1.0";
+            provenance: components["schemas"]["ReferenceResolutionProvenanceResponse"];
+            reasons: components["schemas"]["ReferenceResolutionReasonsTuple"];
+            request: components["schemas"]["ConsumerReferenceResolutionRequestProjection"];
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: 1;
+            /** Snapshot Id */
+            snapshot_id: string;
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "candidate" | "conflict" | "unresolved";
+        };
+        /**
          * CourseMaterialsStatus
          * @enum {string}
          */
@@ -1383,6 +1818,22 @@ export interface components {
             dimension: "reference-identity" | "canonical-asset";
             /** Subject Id */
             subject_id: string;
+        };
+        /**
+         * DeficientPageCounts
+         * @description Count queued pages by mutually exclusive processing state.
+         */
+        DeficientPageCounts: {
+            /** Complete */
+            complete: number;
+            /** Failed */
+            failed: number;
+            /** Pending */
+            pending: number;
+            /** Running */
+            running: number;
+            /** Total */
+            total: number;
         };
         /** DeterministicEquationEvidenceResponse */
         DeterministicEquationEvidenceResponse: {
@@ -2463,6 +2914,124 @@ export interface components {
             /** Year */
             year?: string | null;
         };
+        /**
+         * ReferenceCatalogStatus
+         * @description Describe membership in the selected reference catalog.
+         * @enum {string}
+         */
+        ReferenceCatalogStatus: "cataloged";
+        /**
+         * ReferenceCitekeyStatus
+         * @description Distinguish proposed keys from canonical citations.
+         * @enum {string}
+         */
+        ReferenceCitekeyStatus: "proposed-noncanonical";
+        /**
+         * ReferenceIdentityStatus
+         * @description Keep proposed references distinct from accepted identities.
+         * @enum {string}
+         */
+        ReferenceIdentityStatus: "unaccepted-candidate";
+        /**
+         * ReferenceLibraryDocumentDetailResponse
+         * @description Add ordered bibliographic metadata to one visible document.
+         */
+        ReferenceLibraryDocumentDetailResponse: {
+            /** Authors */
+            authors: string[];
+            catalog_status: components["schemas"]["ReferenceCatalogStatus"];
+            citekey_status: components["schemas"]["ReferenceCitekeyStatus"];
+            /** Collection Id */
+            collection_id: string;
+            /** Collection Label */
+            collection_label: string;
+            /** Detail Href */
+            detail_href: string;
+            /** Document Id */
+            document_id: string;
+            /** Entry Type */
+            entry_type: string;
+            /** Filename */
+            filename: string;
+            identity_status: components["schemas"]["ReferenceIdentityStatus"];
+            /** Indexed Page Count */
+            indexed_page_count: number;
+            publication_eligibility: components["schemas"]["ReferencePublicationEligibility"];
+            /** Reader Href */
+            reader_href?: string | null;
+            review_status: components["schemas"]["ReferenceReviewStatus"];
+            search_status: components["schemas"]["ReferenceSearchStatus"];
+            /** Search Status Reason */
+            search_status_reason: string;
+            /** Searchable Page Count */
+            searchable_page_count: number;
+            /** Source Asset Count */
+            source_asset_count: number;
+            /** Source Href */
+            source_href?: string | null;
+            source_status: components["schemas"]["ReferenceSourceStatus"];
+            /** Title */
+            title: string;
+            /** Transcript Href */
+            transcript_href?: string | null;
+            /** Year */
+            year?: string | null;
+        };
+        /**
+         * ReferenceLibraryDocumentResponse
+         * @description Display catalog metadata and independently admitted resource links.
+         */
+        ReferenceLibraryDocumentResponse: {
+            catalog_status: components["schemas"]["ReferenceCatalogStatus"];
+            citekey_status: components["schemas"]["ReferenceCitekeyStatus"];
+            /** Collection Id */
+            collection_id: string;
+            /** Collection Label */
+            collection_label: string;
+            /** Detail Href */
+            detail_href: string;
+            /** Document Id */
+            document_id: string;
+            /** Filename */
+            filename: string;
+            identity_status: components["schemas"]["ReferenceIdentityStatus"];
+            /** Indexed Page Count */
+            indexed_page_count: number;
+            publication_eligibility: components["schemas"]["ReferencePublicationEligibility"];
+            /** Reader Href */
+            reader_href?: string | null;
+            review_status: components["schemas"]["ReferenceReviewStatus"];
+            search_status: components["schemas"]["ReferenceSearchStatus"];
+            /** Search Status Reason */
+            search_status_reason: string;
+            /** Searchable Page Count */
+            searchable_page_count: number;
+            /** Source Asset Count */
+            source_asset_count: number;
+            /** Source Href */
+            source_href?: string | null;
+            source_status: components["schemas"]["ReferenceSourceStatus"];
+            /** Title */
+            title: string;
+            /** Transcript Href */
+            transcript_href?: string | null;
+        };
+        /**
+         * ReferenceLibraryResponse
+         * @description Return an ordered audience-specific catalog without duplicate IDs.
+         */
+        ReferenceLibraryResponse: {
+            /** Documents */
+            documents: components["schemas"]["ReferenceLibraryDocumentResponse"][];
+            /** Total Documents */
+            total_documents: number;
+        };
+        /**
+         * ReferencePublicationEligibility
+         * @description Require explicit eligibility before exposing public records.
+         * @enum {string}
+         */
+        ReferencePublicationEligibility: "eligible" | "not-established";
         /** ReferenceRecordMatchResponse */
         ReferenceRecordMatchResponse: {
             /**
@@ -2484,6 +3053,166 @@ export interface components {
             /** Record Id */
             record_id: string;
         };
+        /**
+         * ReferenceResolutionAuthorsTuple
+         * @description Core typed-JSON tuple envelope for one candidate's authors.
+         */
+        ReferenceResolutionAuthorsTuple: {
+            /**
+             * Projectkoios Type
+             * @constant
+             */
+            __projectkoios_type__: "tuple";
+            /** Items */
+            items: string[];
+        };
+        /**
+         * ReferenceResolutionCandidateResponse
+         * @description One bounded provider-derived candidate with no acceptance authority.
+         */
+        ReferenceResolutionCandidateResponse: {
+            authors: components["schemas"]["ReferenceResolutionAuthorsTuple"];
+            /** Candidate Id */
+            candidate_id: string;
+            /** Doi */
+            doi: string | null;
+            /** Landing Url */
+            landing_url: string | null;
+            /** Observation Id */
+            observation_id: string;
+            /** Primary Source Display Name */
+            primary_source_display_name: string | null;
+            /** Provider */
+            provider: string;
+            /** Provider Record Id */
+            provider_record_id: string | null;
+            /** Publication Year */
+            publication_year: number | null;
+            /** Rank */
+            rank: number;
+            /** Title */
+            title: string | null;
+            /** Work Type */
+            work_type: string | null;
+        };
+        /**
+         * ReferenceResolutionCandidatesTuple
+         * @description Core typed-JSON tuple envelope for ordered candidates.
+         */
+        ReferenceResolutionCandidatesTuple: {
+            /**
+             * Projectkoios Type
+             * @constant
+             */
+            __projectkoios_type__: "tuple";
+            /** Items */
+            items: components["schemas"]["ReferenceResolutionCandidateResponse"][];
+        };
+        /**
+         * ReferenceResolutionProvenanceResponse
+         * @description Credential-free evidence for the exact provider observation.
+         */
+        ReferenceResolutionProvenanceResponse: {
+            /** Delivery Status */
+            delivery_status: string;
+            /** Observation Id */
+            observation_id: string;
+            /** Parser Version */
+            parser_version: string;
+            /** Provenance Id */
+            provenance_id: string;
+            /** Provider */
+            provider: string;
+            /** Response Bytes */
+            response_bytes: number;
+            /** Response Sha256 */
+            response_sha256: string;
+            /** Retrieved At */
+            retrieved_at: string;
+            /** Source Url */
+            source_url: string;
+        };
+        /**
+         * ReferenceResolutionReasonsTuple
+         * @description Core typed-JSON tuple envelope for closed safe outcome reasons.
+         */
+        ReferenceResolutionReasonsTuple: {
+            /**
+             * Projectkoios Type
+             * @constant
+             */
+            __projectkoios_type__: "tuple";
+            /** Items */
+            items: ("no-provider-match" | "request-provider-identifier-conflict")[];
+        };
+        /**
+         * ReferenceReviewStatus
+         * @description Report only review evidence supported by this catalog projection.
+         * @enum {string}
+         */
+        ReferenceReviewStatus: "not-established";
+        /**
+         * ReferenceSearchResponse
+         * @description Represent a bounded, globally ranked page-search window.
+         */
+        ReferenceSearchResponse: {
+            /** Limit */
+            limit: number;
+            /** Next Offset */
+            next_offset?: number | null;
+            /** Offset */
+            offset: number;
+            /** Query */
+            query: string;
+            /** Result Count */
+            result_count: number;
+            /** Results */
+            results: components["schemas"]["ReferenceSearchResultResponse"][];
+            /** Total Hits */
+            total_hits: number;
+        };
+        /**
+         * ReferenceSearchResultResponse
+         * @description Cite one physical page without exposing its storage identity.
+         */
+        ReferenceSearchResultResponse: {
+            /** Catalog Document Href */
+            catalog_document_href: string;
+            /** Document Id */
+            document_id: string;
+            /** Filename */
+            filename: string;
+            /** Pdf Page Href */
+            pdf_page_href?: string | null;
+            /** Physical Page */
+            physical_page: number;
+            /** Printed Page Label */
+            printed_page_label?: string | null;
+            /** Rank */
+            rank: number;
+            /** Reader Href */
+            reader_href?: string | null;
+            /** Score */
+            score: number;
+            /** Snippet */
+            snippet: string;
+            /** Title */
+            title: string;
+            /** Transcript Page Href */
+            transcript_page_href?: string | null;
+        };
+        /**
+         * ReferenceSearchStatus
+         * @description Distinguish indexed pages from pending or excluded records.
+         * @enum {string}
+         */
+        ReferenceSearchStatus: "indexed" | "excluded" | "pending";
+        /**
+         * ReferenceSourceStatus
+         * @description Identify source custody evidence, not publication rights.
+         * @enum {string}
+         */
+        ReferenceSourceStatus: "observed-source-copy" | "managed-private-integrity-validated-source";
         /** RenderedCandidateEntryResponse */
         RenderedCandidateEntryResponse: {
             /** Citekey */
@@ -2575,6 +3304,270 @@ export interface components {
              * @description Exact owner-supplied parsed page transcript, including whitespace and newlines. Empty text is valid.
              */
             text: string;
+        };
+        /**
+         * TranscriptProcessingChosenSource
+         * @description Identify which source supplied the displayed page text.
+         * @enum {string}
+         */
+        TranscriptProcessingChosenSource: "native" | "ocr" | "ollama";
+        /**
+         * TranscriptProcessingCurrentResponse
+         * @description Locate current work in the physical and deficient page sequences.
+         */
+        TranscriptProcessingCurrentResponse: {
+            /** Deficient Page Position */
+            deficient_page_position: number;
+            /** Document Id */
+            document_id: string;
+            /** Physical Page */
+            physical_page: number;
+        };
+        /**
+         * TranscriptProcessingDocumentResponse
+         * @description Identify a queue selection and its available reading resources.
+         */
+        TranscriptProcessingDocumentResponse: {
+            chosen_sources: components["schemas"]["ChosenSourceCounts"];
+            deficient_pages: components["schemas"]["DeficientPageCounts"];
+            /** Document Id */
+            document_id: string;
+            /** Operator Label */
+            operator_label: string;
+            /** Queue Position */
+            queue_position: number;
+            /** Source Href */
+            source_href: string;
+            /** Source Name */
+            source_name: string;
+            status: components["schemas"]["TranscriptProcessingDocumentStatus"];
+            /** Transcript Href */
+            transcript_href: string | null;
+        };
+        /**
+         * TranscriptProcessingDocumentStatus
+         * @description Describe the state of selected deficient pages.
+         * @enum {string}
+         */
+        TranscriptProcessingDocumentStatus: "PENDING" | "RUNNING" | "COMPLETE" | "FAILED";
+        /**
+         * TranscriptProcessingEnrichmentAvailability
+         * @description Separate missing enrichment from work in progress.
+         * @enum {string}
+         */
+        TranscriptProcessingEnrichmentAvailability: "AVAILABLE" | "PROCESSING" | "UNAVAILABLE";
+        /**
+         * TranscriptProcessingEquationCounts
+         * @description Summarize assembly tiers and recognition outcomes on one page.
+         */
+        TranscriptProcessingEquationCounts: {
+            /** Auxiliary */
+            auxiliary: number;
+            /** Failed */
+            failed: number;
+            /** Not Requested */
+            not_requested: number;
+            /** Primary */
+            primary: number;
+            /** Rejected */
+            rejected: number;
+        };
+        /**
+         * TranscriptProcessingEquationDisplayMode
+         * @description Select inline or display presentation for proposed mathematics.
+         * @enum {string}
+         */
+        TranscriptProcessingEquationDisplayMode: "DISPLAY" | "INLINE";
+        /**
+         * TranscriptProcessingEquationResponse
+         * @description Expose a primary proposal through a page-local image identity.
+         */
+        TranscriptProcessingEquationResponse: {
+            display_mode: components["schemas"]["TranscriptProcessingEquationDisplayMode"];
+            /** Equation Id */
+            equation_id: string;
+            /** Image Href */
+            image_href: string;
+            /** Latex */
+            latex: string;
+            /** Order Index */
+            order_index: number;
+            role: components["schemas"]["TranscriptProcessingEquationRole"];
+            status: components["schemas"]["TranscriptProcessingEquationStatus"];
+        };
+        /**
+         * TranscriptProcessingEquationRole
+         * @description Limit displayed equations to primary assemblies.
+         * @enum {string}
+         */
+        TranscriptProcessingEquationRole: "PRIMARY";
+        /**
+         * TranscriptProcessingEquationStatus
+         * @description Mark an equation as a proposal, not a verified transcription.
+         * @enum {string}
+         */
+        TranscriptProcessingEquationStatus: "PROPOSED";
+        /**
+         * TranscriptProcessingFailureResponse
+         * @description Report one recent page failure without private diagnostics.
+         */
+        TranscriptProcessingFailureResponse: {
+            /** Code */
+            code: string;
+            /** Display Message */
+            display_message: string;
+            /** Document Id */
+            document_id: string;
+            /** Failure Id */
+            failure_id: string;
+            /** Occurred At Utc */
+            occurred_at_utc: string;
+            /** Physical Page */
+            physical_page: number;
+        };
+        /**
+         * TranscriptProcessingFigureAssociationResponse
+         * @description Preserve the label role without internal component identifiers.
+         */
+        TranscriptProcessingFigureAssociationResponse: {
+            role: components["schemas"]["TranscriptProcessingFigureAssociationRole"];
+            /** Text */
+            text: string;
+        };
+        /**
+         * TranscriptProcessingFigureAssociationRole
+         * @description Describe how nearby text relates to a figure.
+         * @enum {string}
+         */
+        TranscriptProcessingFigureAssociationRole: "CAPTION" | "SUBFIGURE_LABEL" | "LEGEND";
+        /**
+         * TranscriptProcessingFigureResponse
+         * @description Project figure text and image links in document reading order.
+         */
+        TranscriptProcessingFigureResponse: {
+            /** Associations */
+            associations: components["schemas"]["TranscriptProcessingFigureAssociationResponse"][];
+            /** Caption */
+            caption?: string | null;
+            /** Figure Id */
+            figure_id: string;
+            /** Image Href */
+            image_href: string;
+            /** Label */
+            label?: string | null;
+            /** Order Index */
+            order_index: number;
+            status: components["schemas"]["TranscriptProcessingFigureStatus"];
+        };
+        /**
+         * TranscriptProcessingFigureStatus
+         * @description Report whether the figure proposal is ambiguous.
+         * @enum {string}
+         */
+        TranscriptProcessingFigureStatus: "PROPOSED" | "AMBIGUOUS";
+        /**
+         * TranscriptProcessingPageEnrichmentResponse
+         * @description Attach page proposals only when the owner completed enrichment.
+         */
+        TranscriptProcessingPageEnrichmentResponse: {
+            availability: components["schemas"]["TranscriptProcessingEnrichmentAvailability"];
+            equation_counts: components["schemas"]["TranscriptProcessingEquationCounts"] | null;
+            /** Equations */
+            equations: components["schemas"]["TranscriptProcessingEquationResponse"][];
+            /** Figure Count */
+            figure_count?: number | null;
+            /** Figures */
+            figures: components["schemas"]["TranscriptProcessingFigureResponse"][];
+        };
+        /**
+         * TranscriptProcessingPageEvidenceResponse
+         * @description Compare native and composed text for a selected deficient page.
+         */
+        TranscriptProcessingPageEvidenceResponse: {
+            chosen_source: components["schemas"]["TranscriptProcessingChosenSource"] | null;
+            /** Composed Text */
+            composed_text?: string | null;
+            /** Document Id */
+            document_id: string;
+            /** Native Text */
+            native_text: string;
+            /** Physical Page */
+            physical_page: number;
+            /** Printed Page Label */
+            printed_page_label?: string | null;
+            status: components["schemas"]["TranscriptProcessingDocumentStatus"];
+        };
+        /**
+         * TranscriptProcessingReviewStatus
+         * @description Mark machine output as unreviewed, not accepted evidence.
+         * @enum {string}
+         */
+        TranscriptProcessingReviewStatus: "AUTOMATED_UNREVIEWED";
+        /**
+         * TranscriptProcessingRunResponse
+         * @description Describe a single queue snapshot with UTC times and a rate estimate.
+         */
+        TranscriptProcessingRunResponse: {
+            current: components["schemas"]["TranscriptProcessingCurrentResponse"] | null;
+            /** Elapsed Seconds */
+            elapsed_seconds: number;
+            /** Estimated Remaining Seconds */
+            estimated_remaining_seconds?: number | null;
+            /** Recent Failures */
+            recent_failures: components["schemas"]["TranscriptProcessingFailureResponse"][];
+            /** Run Id */
+            run_id: string;
+            /** Selected Documents */
+            selected_documents: components["schemas"]["TranscriptProcessingDocumentResponse"][];
+            /** Started At Utc */
+            started_at_utc: string;
+            status: components["schemas"]["TranscriptProcessingRunStatus"];
+            /** Updated At Utc */
+            updated_at_utc: string;
+        };
+        /**
+         * TranscriptProcessingRunStatus
+         * @description Report worker activity separately from document completion.
+         * @enum {string}
+         */
+        TranscriptProcessingRunStatus: "RUNNING" | "COMPLETE" | "FAILED";
+        /**
+         * TranscriptProcessingTranscriptPageResponse
+         * @description Expose baseline text separately from proposed figures and equations.
+         */
+        TranscriptProcessingTranscriptPageResponse: {
+            chosen_source: components["schemas"]["TranscriptProcessingChosenSource"];
+            enrichment: components["schemas"]["TranscriptProcessingPageEnrichmentResponse"];
+            /** Pdf Page Href */
+            pdf_page_href: string;
+            /** Physical Page */
+            physical_page: number;
+            /** Printed Page Label */
+            printed_page_label: string | null;
+            review_status: components["schemas"]["TranscriptProcessingReviewStatus"];
+            /** Text */
+            text: string;
+        };
+        /**
+         * TranscriptProcessingTranscriptResponse
+         * @description Return ordered physical pages from one completed transcript.
+         */
+        TranscriptProcessingTranscriptResponse: {
+            /** Document Id */
+            document_id: string;
+            /** Limit */
+            limit: number;
+            /** Matching Pages */
+            matching_pages: number;
+            /** Offset */
+            offset: number;
+            /** Operator Label */
+            operator_label: string;
+            /** Pages */
+            pages: components["schemas"]["TranscriptProcessingTranscriptPageResponse"][];
+            status: components["schemas"]["TranscriptProcessingDocumentStatus"];
+            /** Total Pages */
+            total_pages: number;
         };
         /**
          * TranscriptReviewCategory
@@ -2784,6 +3777,75 @@ export interface operations {
             };
         };
     };
+    resolve_reference_api_control_reference_resolutions_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConsumerReferenceResolutionRequestModel"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConsumerReferenceResolutionResponse"];
+                };
+            };
+            /** @description The scoped idempotency key names another request. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The bounded consumer resolution request is invalid. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The consumer reference resolver failed unexpectedly. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The resolver returned an invalid or failed response. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The consumer reference resolver is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
     list_courses_api_courses_get: {
         parameters: {
             query?: never;
@@ -2840,6 +3902,103 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PublicationCatalog"];
+                };
+            };
+        };
+    };
+    documents_api_references_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceLibraryResponse"];
+                };
+            };
+            /** @description The configured owner returned an invalid projection. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    document_api_references__document_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short document ID returned by the admitted catalog. */
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceLibraryDocumentDetailResponse"];
+                };
+            };
+            /** @description The document is absent from the admitted catalog. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The configured owner returned an invalid projection. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
         };
@@ -4103,6 +5262,57 @@ export interface operations {
             };
         };
     };
+    search_reference_search_get: {
+        parameters: {
+            query: {
+                query: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ReferenceSearchResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The configured owner returned an invalid projection. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
     search_search_post: {
         parameters: {
             query?: never;
@@ -4132,6 +5342,432 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+        };
+    };
+    page_evidence_transcript_processing_documents__document_id__pages__physical_page__evidence_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+                physical_page: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptProcessingPageEvidenceResponse"];
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    source_transcript_processing_documents__document_id__source_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Configured corpus PDF selected by opaque document identity; the response may use bounded file streaming and byte ranges. */
+            200: {
+                headers: {
+                    /** @description Always inline; local filenames are not exposed. */
+                    "Content-Disposition"?: "inline";
+                    /** @description Prevents media-type sniffing. */
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    transcript_transcript_processing_documents__document_id__transcript_get: {
+        parameters: {
+            query?: {
+                offset?: number;
+                limit?: number;
+                query?: string | null;
+                chosen_source?: components["schemas"]["TranscriptProcessingChosenSource"] | null;
+            };
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptProcessingTranscriptResponse"];
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    transcript_page_transcript_processing_documents__document_id__transcript_pages__physical_page__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+                physical_page: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptProcessingTranscriptPageResponse"];
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    equation_image_transcript_processing_documents__document_id__transcript_pages__physical_page__equations__equation_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+                physical_page: number;
+                /** @description Short equation ID scoped to the transcript page. */
+                equation_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated page-scoped enrichment evidence returned inline. */
+            200: {
+                headers: {
+                    /** @description Always inline; local filenames are not exposed. */
+                    "Content-Disposition"?: "inline";
+                    /** @description Prevents media-type sniffing. */
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    figure_image_transcript_processing_documents__document_id__transcript_pages__physical_page__figures__figure_id__image_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description Short run-scoped document ID from the active run. */
+                document_id: string;
+                physical_page: number;
+                /** @description Short figure ID scoped to the transcript page. */
+                figure_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated page-scoped enrichment evidence returned inline. */
+            200: {
+                headers: {
+                    /** @description Always inline; local filenames are not exposed. */
+                    "Content-Disposition"?: "inline";
+                    /** @description Prevents media-type sniffing. */
+                    "X-Content-Type-Options"?: "nosniff";
+                    [name: string]: unknown;
+                };
+                content: {
+                    "image/png": string;
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description Validation Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HTTPValidationError"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+        };
+    };
+    active_run_transcript_processing_runs_active_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TranscriptProcessingRunResponse"];
+                };
+            };
+            /** @description The requested bounded page-resolution resource was not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The live page-resolution projection is malformed. */
+            502: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
+                };
+            };
+            /** @description The configured page-resolution owner is unavailable. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiErrorResponse"];
                 };
             };
         };

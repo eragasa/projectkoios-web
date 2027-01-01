@@ -18,6 +18,14 @@ const workspaces = [
     to: "/control/github",
   },
   {
+    eyebrow: "References",
+    title: "Browse the reference library",
+    description:
+      "Inspect catalog records and search indexed pages for passages in context.",
+    action: "Open reference library",
+    to: "/library",
+  },
+  {
     eyebrow: "Knowledge",
     title: "Search the workspace",
     description:
