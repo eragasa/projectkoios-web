@@ -93,6 +93,7 @@ for (const size of [
     await page.getByRole("link", { name: /Back to matches/ }).click();
     await expect(query).toHaveValue("air & ice");
     await expect(page.getByRole("heading", { name: "Page matches" })).toBeVisible();
+    await expect(page.getByText("1 · Physical page 6 · Printed iv")).toBeVisible();
     await page.getByRole("button", { name: "Show catalog" }).click();
     await expect(page.getByRole("heading", { name: "Catalog (1)" })).toBeVisible();
     expect(

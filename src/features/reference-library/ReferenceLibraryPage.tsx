@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useState, type FormEvent, type ReactElement } from "react";
+import { useRef, useState, type FormEvent, type ReactElement } from "react";
 import { Link, useParams } from "react-router-dom";
 
 import { apiClient, ApiError } from "../../api/client.js";
@@ -212,13 +212,33 @@ function ReferenceRecord({ profile, id }: Audience & { readonly id: string }) {
   );
 }
 
-function SearchResults({
-  search,
-  change,
-}: {
+type SearchResultsProps = {
   readonly search: Search;
   readonly change: (next: Search) => void;
-}) {
+};
+
+function SearchResults({ search, change }: SearchResultsProps) {
+  const heading = useRef<HTMLHeadingElement>(null);
+
+  function navigate(next: Search) {
+    // The buttons disappear while loading. Move to a persistent target on
+    // activation, never on response: the user may already be editing again.
+    heading.current?.focus({ preventScroll: true });
+    heading.current?.scrollIntoView?.({ block: "start", behavior: "instant" });
+    change(next);
+  }
+
+  return (
+    <section aria-label="Page matches">
+      <h2 ref={heading} tabIndex={-1} className="library-results-heading">
+        Page matches
+      </h2>
+      <SearchWindow search={search} change={navigate} />
+    </section>
+  );
+}
+
+function SearchWindow({ search, change }: SearchResultsProps) {
   const { query, offsets } = search;
   const request = { query, limit: 20, offset: offsets.at(-1) ?? 0 };
   const matches = useQuery({
@@ -232,8 +252,7 @@ function SearchResults({
     return <LibraryError error={matches.error} retry={() => void matches.refetch()} />;
   const { results, total_hits, next_offset, offset } = matches.data;
   return (
-    <section aria-label="Page matches">
-      <h2>Page matches</h2>
+    <>
       <p role="status">
         {results.length
           ? `Showing ${offset + 1}–${offset + results.length} of ${total_hits} for “${query}”`
@@ -281,7 +300,7 @@ function SearchResults({
           </button>
         )}
       </nav>
-    </section>
+    </>
   );
 }
 
